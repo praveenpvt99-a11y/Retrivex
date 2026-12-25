@@ -1,0 +1,13 @@
+
+venv/
+.venv/
+.git/
+.env
+.env.*
+frontend/
+documents/
+pdf_storage/
+qdrant_data/
+**/__pycache__/
+*.pyc
+*.log

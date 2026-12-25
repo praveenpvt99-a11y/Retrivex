@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-brand: #166534;
+  --color-brand-hover: #14532d;
+  --color-brand-soft: #f0fdf4;
+  --color-brand-muted: #dcfce7;
+  --color-surface: #ffffff;
+  --color-sidebar: #f8f9fa;
+  --color-border-subtle: #e5e7eb;
+  --color-ink: #18181b;
+  --color-ink-muted: #64748b;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+}
+
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --sidebar: #f8f9fa;
+  --sidebar-hover: #eef1f4;
+  --sidebar-active: #eaf6ee;
+  --foreground: #18181b;
+  --muted-foreground: #64748b;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --brand: #166534;
+  --brand-hover: #14532d;
+  --brand-accent: #16a34a;
+  --brand-soft: #f0fdf4;
+  --brand-tint: #dcfce7;
+  --brand-foreground: #ffffff;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fee2e2;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.045);
+  --shadow-composer: 0 6px 24px rgba(15, 23, 42, 0.05);
+  --shadow-composer-focus: 0 8px 28px rgba(22, 101, 52, 0.09);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+.dark {
+  --background: #0f1110;
+  --surface: #151816;
+  --surface-elevated: #1b1f1d;
+  --sidebar: #111413;
+  --sidebar-hover: #1a1f1c;
+  --sidebar-active: #142a1e;
+  --foreground: #f4f4f5;
+  --muted-foreground: #9ca3af;
+  --border: #262c29;
+  --border-strong: #353d39;
+  --brand: #16a34a;
+  --brand-hover: #15803d;
+  --brand-accent: #22c55e;
+  --brand-soft: #11261a;
+  --brand-tint: #163825;
+  --brand-foreground: #ffffff;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-soft: #2e1517;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-composer: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-composer-focus: 0 8px 28px rgba(22, 163, 74, 0.16);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--brand) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* Refined thin scrollbars */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 28%, transparent);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+}
+
+/* Markdown answer typography */
+.retrivex-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.retrivex-prose > :first-child {
+  margin-top: 0;
+}
+
+.retrivex-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.retrivex-prose p {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.retrivex-prose h1,
+.retrivex-prose h2,
+.retrivex-prose h3,
+.retrivex-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.retrivex-prose h1 {
+  font-size: 1.3rem;
+}
+
+.retrivex-prose h2 {
+  font-size: 1.125rem;
+}
+
+.retrivex-prose h3 {
+  font-size: 1rem;
+}
+
+.retrivex-prose ul,
+.retrivex-prose ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.35rem;
+}
+
+.retrivex-prose ul {
+  list-style-type: disc;
+}
+
+.retrivex-prose ol {
+  list-style-type: decimal;
+}
+
+.retrivex-prose li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.retrivex-prose li::marker {
+  color: var(--muted-foreground);
+}
+
+.retrivex-prose strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.retrivex-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--brand);
+  background: var(--brand-soft);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--foreground);
+}
+
+.retrivex-prose hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.retrivex-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+  padding: 0.14rem 0.38rem;
+  border-radius: 0.35rem;
+}
+
+.retrivex-prose pre {
+  margin: 0.85rem 0;
+  padding: 0.9rem 1rem;
+  background: #18181b;
+  color: #f4f4f5;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.retrivex-prose pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.825rem;
+  color: inherit;
+}
+
+.retrivex-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.875rem;
+}
+
+.retrivex-prose th,
+.retrivex-prose td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.retrivex-prose th {
+  background: var(--sidebar);
+  font-weight: 600;
+}
+
+.retrivex-prose a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
