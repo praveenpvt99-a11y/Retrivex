@@ -2,7 +2,7 @@ import os
 import numpy as np
 from tokenizers import Tokenizer
 
-from backend.onnx_utils import create_onnx_session, resolve_hf_file
+from backend.onnx_utils import create_onnx_session, resolve_hf_file, resolve_pad_id
 
 
 EMBEDDING_MODEL_REPO = "sentence-transformers/all-MiniLM-L6-v2"
@@ -32,9 +32,7 @@ class OnnxEmbeddingModel:
         tokenizer_path = resolve_hf_file(self.model_name, "tokenizer.json")
 
         self.tokenizer = Tokenizer.from_file(tokenizer_path)
-        pad_id = self.tokenizer.token_to_id("[PAD]")
-        if pad_id is None:
-            pad_id = 0
+        pad_id = resolve_pad_id(self.tokenizer, "[PAD]", default=0)
 
         # Override tokenizer.json's baked 128-token defaults to match
         # sentence_bert_config.json (max_seq_length=256) with dynamic batch padding.

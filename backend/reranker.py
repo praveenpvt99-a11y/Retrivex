@@ -2,7 +2,7 @@ import os
 import numpy as np
 from tokenizers import Tokenizer
 
-from backend.onnx_utils import create_onnx_session, resolve_hf_file
+from backend.onnx_utils import create_onnx_session, resolve_hf_file, resolve_pad_id
 
 
 RERANKER_MODEL_REPO = "cross-encoder/ms-marco-MiniLM-L-6-v2"
@@ -33,9 +33,7 @@ class OnnxCrossEncoder:
         tokenizer_path = resolve_hf_file(self.model_name, "tokenizer.json")
 
         self.tokenizer = Tokenizer.from_file(tokenizer_path)
-        pad_id = self.tokenizer.token_to_id("[PAD]")
-        if pad_id is None:
-            pad_id = 0
+        pad_id = resolve_pad_id(self.tokenizer, "[PAD]", default=0)
 
         self.tokenizer.enable_truncation(
             max_length=self.max_seq_length,

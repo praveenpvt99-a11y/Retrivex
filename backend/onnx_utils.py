@@ -51,3 +51,21 @@ def create_onnx_session(model_path: str) -> ort.InferenceSession:
         sess_options=options,
         providers=["CPUExecutionProvider"],
     )
+
+
+def resolve_pad_id(tokenizer, pad_token: str = "[PAD]", default: int = 0) -> int:
+    """Resolve the padding token ID across tokenizers API variants."""
+    token_to_id = getattr(tokenizer, "token_to_id", None)
+    if callable(token_to_id):
+        pad_id = token_to_id(pad_token)
+        if pad_id is not None:
+            return int(pad_id)
+
+    get_vocab = getattr(tokenizer, "get_vocab", None)
+    if callable(get_vocab):
+        vocab = get_vocab()
+        if isinstance(vocab, dict) and pad_token in vocab:
+            return int(vocab[pad_token])
+
+    return default
+
